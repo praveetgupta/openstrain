@@ -1,0 +1,16 @@
+{
+  "profile": "whoop_hk",
+  "provenance": "hand-written; replace the source strings with the ones in device report DT-1",
+  "sources": [
+    { "sourceName": "WHOOP", "bundleIdentifier": "com.example.whoop" },
+    { "sourceName": "Whoop", "deviceManufacturer": "WHOOP", "deviceName": "WHOOP 5.0" },
+    { "sourceName": "Band", "deviceManufacturer": "Whoop Inc." }
+  ],
+  "nonMatchingSources": [
+    { "sourceName": "Asha's Apple Watch", "productType": "Watch7,5", "deviceModel": "Watch" },
+    { "sourceName": "Health" }
+  ],
+  "dataTypes": ["heartRate", "restingHR", "respiratoryRate", "spo2", "sleep", "workouts"],
+  "hrvMetric": null,
+  "recoveryMode": "lite"
+}

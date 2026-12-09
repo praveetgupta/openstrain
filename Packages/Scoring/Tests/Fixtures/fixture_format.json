@@ -1,0 +1,11 @@
+{
+  "description": "Shape shared by the scoring fixtures: a name, the algoVersion the expectations were written for, and a list of cases. Each case has inputs and expected outputs with a tolerance. Kept language-neutral so a Kotlin port can read the same files.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    {
+      "name": "example",
+      "input": { "value": 1.0 },
+      "expected": { "value": 1.0, "tolerance": 0.001 }
+    }
+  ]
+}

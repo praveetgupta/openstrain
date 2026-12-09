@@ -1,0 +1,47 @@
+{
+  "profile": "noise_rep",
+  "provenance": "hand-written; the NoiseFit source strings are unverified, replace them with a device report",
+  "sources": [
+    {
+      "sourceName": "NoiseFit"
+    },
+    {
+      "sourceName": "Band",
+      "bundleIdentifier": "com.example.noisefit"
+    },
+    {
+      "sourceName": "Tracker",
+      "deviceName": "Noise REP Band",
+      "deviceManufacturer": "GoNoise"
+    }
+  ],
+  "nonMatchingSources": [
+    {
+      "sourceName": "Asha's Apple Watch",
+      "productType": "Watch7,5",
+      "deviceModel": "Watch"
+    },
+    {
+      "sourceName": "WHOOP",
+      "deviceManufacturer": "WHOOP"
+    },
+    {
+      "sourceName": "Asha's iPhone",
+      "productType": "iPhone17,1",
+      "deviceModel": "iPhone"
+    },
+    {
+      "sourceName": "Health"
+    },
+    {
+      "sourceName": "Some Scale App"
+    }
+  ],
+  "dataTypes": [
+    "heartRate",
+    "sleep",
+    "workouts"
+  ],
+  "hrvMetric": null,
+  "recoveryMode": "lite"
+}

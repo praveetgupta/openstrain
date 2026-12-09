@@ -1,0 +1,17 @@
+{
+  "profile": "apple_watch",
+  "provenance": "hand-written; replace the source strings with the ones in device report DT-1",
+  "sources": [
+    { "sourceName": "Asha's Apple Watch", "bundleIdentifier": "com.apple.health.EXAMPLE", "productType": "Watch7,5", "deviceName": "Apple Watch", "deviceManufacturer": "Apple Inc.", "deviceModel": "Watch" },
+    { "sourceName": "Watch", "productType": "Watch6,18" },
+    { "sourceName": "Asha's Apple Watch", "deviceManufacturer": "Apple Inc.", "deviceName": "Apple Watch" }
+  ],
+  "nonMatchingSources": [
+    { "sourceName": "Asha's iPhone", "productType": "iPhone17,1", "deviceManufacturer": "Apple Inc.", "deviceModel": "iPhone" },
+    { "sourceName": "WHOOP", "bundleIdentifier": "com.example.whoop" },
+    { "sourceName": "Watch Faces Gallery" }
+  ],
+  "dataTypes": ["heartRate", "hrv", "rrIntervals", "restingHR", "respiratoryRate", "spo2", "wristTemperature", "vo2max", "steps", "activeEnergy", "sleep", "workouts"],
+  "hrvMetric": "sdnn",
+  "recoveryMode": "full"
+}

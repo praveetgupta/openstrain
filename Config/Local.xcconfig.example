@@ -1,0 +1,12 @@
+// Copy to Config/Local.xcconfig (git-ignored) or run: scripts/set_team.sh <TEAM_ID>
+// Then regenerate the project: scripts/bootstrap.sh
+
+// Your Apple team ID (10 characters). Find it with: scripts/find_team.sh
+DEVELOPMENT_TEAM = XXXXXXXXXX
+
+// Free Personal Teams need a bundle ID nobody else has registered. Change it if Xcode says
+// "Failed to register bundle identifier".
+// OPENSTRAIN_BUNDLE_ID = com.praveetgupta.openstrain
+
+// Only if Xcode refuses to sign HealthKit on a free Personal Team (see docs/SIGNING.md):
+// OPENSTRAIN_HEALTHKIT = NO

@@ -1,0 +1,37 @@
+{
+  "sleeps": [
+    {
+      "summaryId": "x153a9f3-5a9478d4-6",
+      "startTimeInSeconds": 1796148000,
+      "startTimeOffsetInSeconds": 19800,
+      "durationInSeconds": 27000,
+      "averageRespiration": 14.2,
+      "sleepLevelsMap": {
+        "light": [
+          { "startTimeInSeconds": 1796148000, "endTimeInSeconds": 1796151600 },
+          { "startTimeInSeconds": 1796158800, "endTimeInSeconds": 1796166000 }
+        ],
+        "deep": [{ "startTimeInSeconds": 1796151600, "endTimeInSeconds": 1796157000 }],
+        "awake": [{ "startTimeInSeconds": 1796157000, "endTimeInSeconds": 1796158800 }],
+        "rem": [{ "startTimeInSeconds": 1796166000, "endTimeInSeconds": 1796175000 }],
+        "unmeasurable": [{ "startTimeInSeconds": 1796175000, "endTimeInSeconds": 1796175000 }]
+      }
+    },
+    { "summaryId": "x153a9f3-5a9478d4-7", "startTimeInSeconds": 1796234400, "durationInSeconds": 3600 }
+  ],
+  "dailies": [
+    {
+      "summaryId": "x153a9f3-5a9478d4-d",
+      "calendarDate": "2026-12-02",
+      "startTimeInSeconds": 1796149800,
+      "durationInSeconds": 86400,
+      "restingHeartRateInBeatsPerMinute": 52,
+      "steps": 8421
+    },
+    { "summaryId": "x153a9f3-5a9478d4-e", "calendarDate": "2026-12-03", "startTimeInSeconds": 1796236200 }
+  ],
+  "hrv": [
+    { "summaryId": "x153a9f3-5a9478d4-h", "calendarDate": "2026-12-02", "startTimeInSeconds": 1796148000, "durationInSeconds": 27000, "lastNightAvg": 61 },
+    { "summaryId": "x153a9f3-5a9478d4-i", "calendarDate": "2026-12-03", "startTimeInSeconds": 1796234400 }
+  ]
+}

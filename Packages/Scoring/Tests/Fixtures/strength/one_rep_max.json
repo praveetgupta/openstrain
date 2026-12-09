@@ -1,0 +1,15 @@
+{
+  "description": "Spec 7.11 estimated one-rep max with the Epley formula w x (1 + reps / 30), for 2 to 12 reps. One rep returns the weight itself. expected.value is null when there is no estimate (no weight, no reps, more than 12 reps).",
+  "algoVersion": "0.1.0",
+  "cases": [
+    { "name": "100 x 1 is the lift itself", "input": { "weightKg": 100, "reps": 1 }, "expected": { "value": 100, "tolerance": 1e-9 } },
+    { "name": "100 x 2", "input": { "weightKg": 100, "reps": 2 }, "expected": { "value": 106.666667, "tolerance": 1e-6 } },
+    { "name": "100 x 5", "input": { "weightKg": 100, "reps": 5 }, "expected": { "value": 116.666667, "tolerance": 1e-6 } },
+    { "name": "80 x 8", "input": { "weightKg": 80, "reps": 8 }, "expected": { "value": 101.333333, "tolerance": 1e-6 } },
+    { "name": "62.5 x 10", "input": { "weightKg": 62.5, "reps": 10 }, "expected": { "value": 83.333333, "tolerance": 1e-6 } },
+    { "name": "100 x 12 is the last estimate", "input": { "weightKg": 100, "reps": 12 }, "expected": { "value": 140, "tolerance": 1e-9 } },
+    { "name": "13 reps give none", "input": { "weightKg": 100, "reps": 13 }, "expected": { "value": null, "tolerance": 0 } },
+    { "name": "no reps", "input": { "weightKg": 100, "reps": 0 }, "expected": { "value": null, "tolerance": 0 } },
+    { "name": "no weight", "input": { "weightKg": 0, "reps": 5 }, "expected": { "value": null, "tolerance": 0 } }
+  ]
+}

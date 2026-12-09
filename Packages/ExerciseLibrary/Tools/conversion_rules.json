@@ -1,0 +1,114 @@
+{
+  "taxonomy": [
+    "chest", "front_delts", "side_delts", "rear_delts", "biceps", "triceps", "forearms",
+    "upper_back", "lats", "lower_back", "abs", "obliques", "glutes", "quads", "hamstrings",
+    "adductors", "abductors", "calves", "neck"
+  ],
+  "muscle_map": {
+    "abdominals": "abs",
+    "abductors": "abductors",
+    "adductors": "adductors",
+    "biceps": "biceps",
+    "calves": "calves",
+    "chest": "chest",
+    "forearms": "forearms",
+    "glutes": "glutes",
+    "hamstrings": "hamstrings",
+    "lats": "lats",
+    "lower back": "lower_back",
+    "middle back": "upper_back",
+    "neck": "neck",
+    "quadriceps": "quads",
+    "traps": "upper_back",
+    "triceps": "triceps"
+  },
+  "shoulders": {
+    "_doc": "free-exercise-db has one 'shoulders' string; the taxonomy has three delt heads. Primary rules match the exercise name, first match wins. Secondary 'shoulders' follows secondary_rules by name first, then becomes rear_delts on back-dominant or pulling moves, front_delts otherwise.",
+    "primary_rules": [
+      {
+        "pattern": "rear[- ]delt|rear lateral|reverse (machine )?fly|back fly|face pull|pull apart|external rotation|bent over low-pulley side lateral|row to neck",
+        "primary": ["rear_delts"],
+        "secondary": []
+      },
+      {
+        "pattern": "side laterals to front raise",
+        "primary": ["side_delts", "front_delts"],
+        "secondary": []
+      },
+      {
+        "pattern": "front .*raise|front (delt|deltoid)|single dumbbell raise|straight raises|incline shoulder raise",
+        "primary": ["front_delts"],
+        "secondary": []
+      },
+      {
+        "pattern": "lateral raise|side lateral|deltoid raise|upright row|incline lateral|crucifix|iron cross|dumbbell raise$|scaption",
+        "primary": ["side_delts"],
+        "secondary": ["front_delts"]
+      }
+    ],
+    "primary_default": { "primary": ["front_delts"], "secondary": ["side_delts"] },
+    "secondary_rules": [
+      { "pattern": "upright|high pull|shrug|snatch|clean", "muscle": "side_delts" }
+    ],
+    "secondary_rear_when_primary_in": ["lats", "middle back", "traps", "lower back"],
+    "secondary_front_when_primary_in": ["biceps", "forearms", "chest", "triceps"],
+    "secondary_rear_when_force": "pull",
+    "secondary_default": "front_delts"
+  },
+  "obliques": {
+    "_doc": "free-exercise-db has no obliques string. Applied only to exercises that list 'abdominals'. 'mixed' keeps abs and adds obliques as secondary; 'dominant' moves the abs credit to obliques and keeps abs as secondary. Mixed is checked first.",
+    "mixed_pattern": "crunch with|cross-body|air bike|elbow to knee|heel touch|pallof|side plank|figure 8|spell caster|sledgehammer|bent press|spider crawl",
+    "dominant_pattern": "oblique|side bend|twist|wood chop|windmill|side bridge|side jackknife|russian|rotation|landmine 180|judo flip|cable lift|lateral stretch"
+  },
+  "unilateral_pattern": "\\b(one|single)[- ](arm|leg|legged|hand|handed)\\b|unilateral|pistol|concentration curl|split squat|side bridge|(?<!double )kettlebell windmill|turkish get-up|kickback|bent press",
+  "bodyweight": {
+    "_doc": "is_bodyweight: body weight is (part of) the resistance, so effectiveWeight = logged weight + bodyweight * bodyweight_factor (SPEC 7.7). Factors are the approximate fraction of body mass moved; first matching pattern wins, then the fallbacks.",
+    "always_for_equipment": ["body only", null],
+    "name_pattern": "pull[- ]?ups?\\b|chin[- ]?ups?\\b|\\bchins?\\b|muscle up|rope climb|\\bdips?\\b|inverted row|suspended|bodyweight|hyperextension|glute[- ]ham|push[- ]?ups?\\b|jump|\\bhops?\\b|knee/hip raise|donkey calf|london bridges",
+    "name_pattern_only_for_equipment": ["other", "exercise ball"],
+    "factor_rules": [
+      { "pattern": "pull[- ]?ups?\\b|chin|muscle up|rope climb|london bridges|handstand", "factor": 0.95 },
+      { "pattern": "bench dip", "factor": 0.5 },
+      { "pattern": "\\bdips?\\b", "factor": 0.95 },
+      { "pattern": "feet elevated|feet on|decline push", "factor": 0.74 },
+      { "pattern": "incline push", "factor": 0.5 },
+      { "pattern": "push[- ]?ups?\\b", "factor": 0.64 },
+      { "pattern": "inverted row|mid row|suspended row|bodyweight flyes|body-up|body tricep press", "factor": 0.6 },
+      { "pattern": "glute[- ]ham|hyperextension|back extension", "factor": 0.6 },
+      { "pattern": "calf", "factor": 1.0 },
+      { "pattern": "squat|lunge|jump|\\bhops?\\b|bound|step-up|skip|leap|(?<!wind )sprint|burpee|box|stride|push-off|butt kick", "factor": 0.85 },
+      { "pattern": "plank|crawl|mountain climber|fallout", "factor": 0.6 },
+      { "pattern": "bridge|butt lift|kickback|leg lift|flutter", "factor": 0.5 }
+    ],
+    "factor_when_primary_in": { "abs": 0.3, "obliques": 0.3, "neck": 0.1 },
+    "factor_default": 0.5
+  },
+  "load_coefficient": {
+    "_doc": "Heuristic relative demand per logged kg*rep for muscular load (SPEC 7.7): mechanic base * equipment factor * name multipliers, rounded to 2 dp. Dumbbells/kettlebells are logged per implement, so a pair counts twice. Not WHOOP's biomechanics; session load is normalised to the user's own median, so only the ratios between exercises matter.",
+    "zero_for_categories": ["stretching", "cardio"],
+    "mechanic_base": { "compound": 1.0, "isolation": 0.6, "null": 0.8 },
+    "equipment_factor": {
+      "barbell": 1.0, "e-z curl bar": 1.0, "dumbbell": 1.0, "kettlebells": 1.0, "machine": 0.8,
+      "cable": 0.9, "bands": 0.6, "body only": 1.0, "medicine ball": 1.0, "exercise ball": 1.0,
+      "other": 1.0, "foam roll": 0.0, "null": 1.0
+    },
+    "paired_implement_factor": 2.0,
+    "dumbbell_single_implement_pattern": "pullover|plie|side bend|single dumbbell|on a dumbbell|off of a dumbbell|seated triceps press|standing dumbbell triceps extension",
+    "kettlebell_paired_pattern": "double|two[- ]arm|two kettlebells|alternating|seesaw|thruster",
+    "name_multipliers": [
+      { "pattern": "leg press", "factor": 0.5 },
+      { "pattern": "hack squat|lying machine squat", "factor": 0.75 },
+      { "pattern": "smith", "factor": 0.9 }
+    ]
+  },
+  "equipment_names": {
+    "barbell": "barbell", "dumbbell": "dumbbell", "kettlebells": "kettlebell", "machine": "machine",
+    "cable": "cable", "bands": "band", "body only": "body_only", "medicine ball": "medicine_ball",
+    "exercise ball": "exercise_ball", "e-z curl bar": "ez_bar", "foam roll": "foam_roller",
+    "other": "other"
+  },
+  "category_names": {
+    "strength": "strength", "powerlifting": "powerlifting", "olympic weightlifting": "olympic_weightlifting",
+    "strongman": "strongman", "plyometrics": "plyometrics", "cardio": "cardio", "stretching": "stretching"
+  }
+}

@@ -1,0 +1,191 @@
+# XcodeGen spec. The .xcodeproj is generated and git-ignored: run scripts/bootstrap.sh
+# (or `xcodegen generate`) after cloning and after adding/removing files.
+name: OpenStrain
+options:
+  bundleIdPrefix: com.praveetgupta
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+# Local Swift packages. Lane ownership per package: docs/LANES.md.
+packages:
+  CoreModels:
+    path: Packages/CoreModels
+  Storage:
+    path: Packages/Storage
+  Scoring:
+    path: Packages/Scoring
+  Adapters:
+    path: Packages/Adapters
+  SyncEngine:
+    path: Packages/SyncEngine
+  ExerciseLibrary:
+    path: Packages/ExerciseLibrary
+  DesignSystem:
+    path: Packages/DesignSystem
+
+targets:
+  OpenStrain:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OPENSTRAIN_BUNDLE_ID)
+        PRODUCT_NAME: OpenStrain
+        CODE_SIGN_ENTITLEMENTS: $(OPENSTRAIN_ENTITLEMENTS)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Support/Info.plist
+      properties:
+        CFBundleDisplayName: OpenStrain
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Dark
+        NSHealthShareUsageDescription: >-
+          OpenStrain reads your heart rate, heart rate variability, resting heart rate, breathing
+          rate, blood oxygen, wrist temperature, sleep, workouts, steps and energy from Apple Health
+          to calculate your Recovery, Strain and Sleep scores on this iPhone. Nothing leaves your device.
+        NSHealthUpdateUsageDescription: >-
+          OpenStrain saves the strength workouts you log, with their duration and energy, to Apple
+          Health. It never writes data that came from another device.
+    dependencies:
+      - package: CoreModels
+      - package: Storage
+      - package: Scoring
+      - package: Adapters
+      - package: SyncEngine
+      - package: ExerciseLibrary
+      - package: DesignSystem
+
+  # watchOS companion (M13-lite, stretch). The code is lane B's (WatchApp/**); this declaration is
+  # lane A's. It is NOT embedded in the iPhone app: an iPhone build never builds or signs it, so
+  # a watch problem cannot block the iPhone app. Build and run it with the OpenStrainWatch scheme.
+  # To ship it inside the iPhone app, add `- target: OpenStrainWatch` to OpenStrain's dependencies
+  # (docs/SIGNING.md, "Watch app").
+  OpenStrainWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: WatchApp
+        optional: true
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(OPENSTRAIN_BUNDLE_ID).watchkitapp
+        PRODUCT_NAME: OpenStrainWatch
+        CODE_SIGN_ENTITLEMENTS: Config/Watch/HK_$(OPENSTRAIN_HEALTHKIT).entitlements
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+    info:
+      path: Config/Watch/Info.plist
+      properties:
+        CFBundleDisplayName: OpenStrain
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(OPENSTRAIN_BUNDLE_ID)
+        WKBackgroundModes:
+          - workout-processing
+        NSHealthShareUsageDescription: >-
+          OpenStrain reads your heart rate and active energy during a strength workout to show
+          them live on your watch. Nothing leaves your devices.
+        NSHealthUpdateUsageDescription: >-
+          OpenStrain saves the strength workouts you record on your watch, with their duration
+          and energy, to Apple Health.
+    dependencies:
+      - package: CoreModels
+      - package: ExerciseLibrary
+
+  OpenStrainTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+      # The local StoreKit catalogue, so SKTestSession can run purchases without the App Store.
+      - path: Config/Products.storekit
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.praveetgupta.openstrain.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: OpenStrain
+
+  OpenStrainUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: AppUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.praveetgupta.openstrain.uitests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: OpenStrain
+
+schemes:
+  # Build, run, and every unit test (app + packages). scripts/ci.sh uses this scheme.
+  OpenStrain:
+    build:
+      targets:
+        OpenStrain: all
+        OpenStrainTests: [test]
+    run:
+      config: Debug
+      # Purchases made when running from Xcode use this local catalogue, not the App Store.
+      storeKitConfiguration: Config/Products.storekit
+    test:
+      config: Debug
+      targets:
+        - name: OpenStrainTests
+        - package: CoreModels/CoreModelsTests
+        - package: Storage/StorageTests
+        - package: Scoring/ScoringTests
+        - package: Adapters/AdaptersTests
+        - package: SyncEngine/SyncEngineTests
+        - package: ExerciseLibrary/ExerciseLibraryTests
+        - package: DesignSystem/DesignSystemTests
+    archive:
+      config: Release
+  # The watch companion on its own. scripts/ci.sh builds it once WatchApp/ has Swift files.
+  OpenStrainWatch:
+    build:
+      targets:
+        OpenStrainWatch: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  # XCUITest flows (slower). scripts/ci.sh runs it unless --skip-ui is passed.
+  OpenStrainUITests:
+    build:
+      targets:
+        OpenStrain: all
+        OpenStrainUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: OpenStrainUITests

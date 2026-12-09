@@ -1,0 +1,42 @@
+{
+  "description": "Spec 7.12 effective sets of a workout: each completed working set gives primary muscles 1.0 x effort factor and secondary muscles 0.5 x effort factor. Warm-ups and sets that are not completed give none. Muscles absent from expected.muscles must be absent from the result.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    {
+      "name": "bench day with a warm-up, a failure set, a timed plank and an unfinished curl",
+      "input": {
+        "exercises": [
+          { "id": "bench", "primaryMuscles": ["chest"], "secondaryMuscles": ["triceps", "front_delts"] },
+          { "id": "plank", "primaryMuscles": ["abs"], "secondaryMuscles": [] },
+          { "id": "curl", "primaryMuscles": ["biceps"], "secondaryMuscles": [] }
+        ],
+        "sets": [
+          { "exerciseID": "bench", "setType": "warmup", "reps": 10, "weightKg": 40 },
+          { "exerciseID": "bench", "setType": "working", "reps": 8, "weightKg": 80, "rpe": 8 },
+          { "exerciseID": "bench", "setType": "working", "reps": 8, "weightKg": 80, "rpe": 8 },
+          { "exerciseID": "bench", "setType": "working", "reps": 8, "weightKg": 80, "rpe": 8 },
+          { "exerciseID": "bench", "setType": "failure", "reps": 6, "weightKg": 85, "rpe": 10 },
+          { "exerciseID": "plank", "setType": "working" },
+          { "exerciseID": "curl", "setType": "working", "reps": 12, "weightKg": 20, "completed": false }
+        ]
+      },
+      "expected": { "muscles": { "chest": 3.55, "triceps": 1.775, "front_delts": 1.775, "abs": 0.85 }, "tolerance": 1e-9 }
+    },
+    {
+      "name": "pull day",
+      "input": {
+        "exercises": [
+          { "id": "pullups", "primaryMuscles": ["lats"], "secondaryMuscles": ["biceps", "upper_back"] },
+          { "id": "curl", "primaryMuscles": ["biceps"], "secondaryMuscles": ["forearms"] }
+        ],
+        "sets": [
+          { "exerciseID": "pullups", "setType": "working", "reps": 10, "rpe": 10 },
+          { "exerciseID": "pullups", "setType": "working", "reps": 8, "rpe": 10 },
+          { "exerciseID": "curl", "setType": "working", "reps": 12, "weightKg": 20, "rir": 2 },
+          { "exerciseID": "curl", "setType": "working", "reps": 12, "weightKg": 20 }
+        ]
+      },
+      "expected": { "muscles": { "lats": 2.0, "biceps": 2.7, "upper_back": 1.0, "forearms": 0.85 }, "tolerance": 1e-9 }
+    }
+  ]
+}

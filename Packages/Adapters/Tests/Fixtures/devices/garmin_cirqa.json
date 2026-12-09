@@ -1,0 +1,49 @@
+{
+  "profile": "garmin_cirqa",
+  "provenance": "hand-written from Garmin's public list of what Garmin Connect writes to Apple Health; replace the source strings with a device report",
+  "sources": [
+    {
+      "sourceName": "Connect",
+      "bundleIdentifier": "com.example.garmin.connect"
+    },
+    {
+      "sourceName": "Garmin Connect"
+    },
+    {
+      "sourceName": "Connect",
+      "deviceManufacturer": "Garmin",
+      "deviceName": "Cirqa"
+    }
+  ],
+  "nonMatchingSources": [
+    {
+      "sourceName": "Asha's Apple Watch",
+      "productType": "Watch7,5",
+      "deviceModel": "Watch"
+    },
+    {
+      "sourceName": "WHOOP",
+      "deviceManufacturer": "WHOOP"
+    },
+    {
+      "sourceName": "Asha's iPhone",
+      "productType": "iPhone17,1",
+      "deviceModel": "iPhone"
+    },
+    {
+      "sourceName": "Health"
+    },
+    {
+      "sourceName": "Some Scale App"
+    }
+  ],
+  "dataTypes": [
+    "heartRate",
+    "steps",
+    "activeEnergy",
+    "sleep",
+    "workouts"
+  ],
+  "hrvMetric": null,
+  "recoveryMode": "lite"
+}

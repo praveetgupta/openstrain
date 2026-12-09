@@ -1,0 +1,34 @@
+// Build settings for the OpenStrain app target (all configurations).
+// Owner-specific values (team ID, bundle ID) live in Config/Local.xcconfig, which is git-ignored.
+// See docs/SIGNING.md.
+
+// --- Identity -------------------------------------------------------------
+OPENSTRAIN_BUNDLE_ID = com.praveetgupta.openstrain
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// --- Signing --------------------------------------------------------------
+// Empty team = Simulator-only builds. Set DEVELOPMENT_TEAM in Local.xcconfig for device builds.
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Automatic
+
+// --- Capability switches ---------------------------------------------------
+// PAID_DEV_ACCOUNT: NO on a free Personal Team. scripts/enable_paid.sh flips it after enrolment.
+PAID_DEV_ACCOUNT = NO
+// OPENSTRAIN_HEALTHKIT: YES links the HealthKit entitlement. Set NO in Local.xcconfig only if
+// Xcode refuses to sign HealthKit on a free Personal Team (the DT-1 question).
+OPENSTRAIN_HEALTHKIT = YES
+
+// --- Derived (do not edit) -------------------------------------------------
+OPENSTRAIN_FLAG_PAID_YES = PAID_DEV_ACCOUNT
+OPENSTRAIN_FLAG_PAID_NO =
+OPENSTRAIN_FLAG_HK_YES = HEALTHKIT_ENABLED
+OPENSTRAIN_FLAG_HK_NO =
+OPENSTRAIN_FLAGS = $(OPENSTRAIN_FLAG_PAID_$(PAID_DEV_ACCOUNT)) $(OPENSTRAIN_FLAG_HK_$(OPENSTRAIN_HEALTHKIT))
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) $(OPENSTRAIN_FLAGS)
+
+// Entitlements file: <healthkit>-<paid>, e.g. HK_YES-PAID_NO.
+OPENSTRAIN_ENTITLEMENTS = App/Support/Entitlements/HK_$(OPENSTRAIN_HEALTHKIT)-PAID_$(PAID_DEV_ACCOUNT).entitlements
+
+#include? "Local.xcconfig"

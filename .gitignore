@@ -1,0 +1,38 @@
+# Xcode / XcodeGen (the project is generated: run scripts/bootstrap.sh)
+*.xcodeproj
+*.xcworkspace
+!*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# SwiftPM
+.build/
+.swiftpm/
+Packages/*/Package.resolved
+
+# Local signing overrides (team ID, bundle ID); never commit
+Config/Local.xcconfig
+
+# Secrets and private data: never commit
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+AuthKey_*.p8
+
+# Health / WHOOP data must never land in this repo
+export.zip
+apple_health_export/
+*.health-export/
+whoop_export*/
+my_whoop_data*/
+
+# macOS
+.DS_Store

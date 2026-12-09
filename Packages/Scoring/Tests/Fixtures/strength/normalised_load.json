@@ -1,0 +1,15 @@
+{
+  "description": "Spec 7.7 session load relative to the median of the user's earlier sessions (28 days), and the TRIMP units handed to Strain (lambda 1.0 x normalised x L_ref 60). Fewer than 3 earlier sessions: 1.0. Clamped to 0.25...2.5. Zero earlier loads are ignored. A session without load is 0.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    { "name": "above the median", "input": { "sessionLoad": 3000, "earlierSessionLoads": [1000, 2000, 3000] }, "expected": { "value": 1.5, "trimpEquivalent": 90, "tolerance": 1e-9 } },
+    { "name": "at the median", "input": { "sessionLoad": 2000, "earlierSessionLoads": [1000, 2000, 3000] }, "expected": { "value": 1.0, "trimpEquivalent": 60, "tolerance": 1e-9 } },
+    { "name": "even count averages the middle two", "input": { "sessionLoad": 2500, "earlierSessionLoads": [4000, 1000, 3000, 2000] }, "expected": { "value": 1.0, "trimpEquivalent": 60, "tolerance": 1e-9 } },
+    { "name": "clamped at the top", "input": { "sessionLoad": 8000, "earlierSessionLoads": [1000, 2000, 3000] }, "expected": { "value": 2.5, "trimpEquivalent": 150, "tolerance": 1e-9 } },
+    { "name": "clamped at the bottom", "input": { "sessionLoad": 100, "earlierSessionLoads": [1000, 2000, 3000] }, "expected": { "value": 0.25, "trimpEquivalent": 15, "tolerance": 1e-9 } },
+    { "name": "two earlier sessions are too few", "input": { "sessionLoad": 5000, "earlierSessionLoads": [1000, 3000] }, "expected": { "value": 1.0, "trimpEquivalent": 60, "tolerance": 1e-9 } },
+    { "name": "first session ever", "input": { "sessionLoad": 5000, "earlierSessionLoads": [] }, "expected": { "value": 1.0, "trimpEquivalent": 60, "tolerance": 1e-9 } },
+    { "name": "zero loads are ignored", "input": { "sessionLoad": 3000, "earlierSessionLoads": [0, 0, 1000, 2000, 3000] }, "expected": { "value": 1.5, "trimpEquivalent": 90, "tolerance": 1e-9 } },
+    { "name": "session without load", "input": { "sessionLoad": 0, "earlierSessionLoads": [1000, 2000, 3000] }, "expected": { "value": 0, "trimpEquivalent": 0, "tolerance": 0 } }
+  ]
+}

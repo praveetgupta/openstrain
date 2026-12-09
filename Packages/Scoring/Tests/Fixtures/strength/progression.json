@@ -1,0 +1,113 @@
+{
+  "description": "Spec 7.11 next-session suggestion (double progression). input.sessions lists this exercise's sets per session, newest first; a set is working unless setType says warmup. Steps: 2.5 kg compound upper, 5 kg compound lower (first primary muscle in the legs), 1 kg isolation. expected is null when there is nothing to go on.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    {
+      "name": "all sets at the top at rpe 8: add 2.5 kg",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3, "recoveryPercent": 70,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }]] },
+      "expected": { "action": "increase", "weightKg": 82.5, "sets": 3 }
+    },
+    {
+      "name": "lower-body compound adds 5 kg",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["quads"] }, "repRange": [5, 8], "targetSets": 3,
+        "sessions": [[{ "reps": 8, "weightKg": 100, "rpe": 7 }, { "reps": 8, "weightKg": 100, "rpe": 7 }, { "reps": 9, "weightKg": 100, "rpe": 8 }]] },
+      "expected": { "action": "increase", "weightKg": 105, "sets": 3 }
+    },
+    {
+      "name": "isolation adds 1 kg, sets without rpe count as manageable",
+      "input": { "exercise": { "isCompound": false, "primaryMuscles": ["biceps"] }, "repRange": [10, 15], "targetSets": 3,
+        "sessions": [[{ "reps": 15, "weightKg": 12 }, { "reps": 15, "weightKg": 12 }, { "reps": 15, "weightKg": 12 }]] },
+      "expected": { "action": "increase", "weightKg": 13, "sets": 3 }
+    },
+    {
+      "name": "one set at rpe 9: repeat",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 9 }]] },
+      "expected": { "action": "repeat", "weightKg": 80, "sets": 3 }
+    },
+    {
+      "name": "rir 2 is rpe 8: increase",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 2,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rir": 2 }, { "reps": 12, "weightKg": 80, "rir": 3 }]] },
+      "expected": { "action": "increase", "weightKg": 82.5, "sets": 2 }
+    },
+    {
+      "name": "rir 1 is rpe 9: repeat",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 2,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rir": 2 }, { "reps": 12, "weightKg": 80, "rir": 1 }]] },
+      "expected": { "action": "repeat", "weightKg": 80, "sets": 2 }
+    },
+    {
+      "name": "inside the range but not all at the top: repeat",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3,
+        "sessions": [[{ "reps": 12, "weightKg": 80 }, { "reps": 11, "weightKg": 80 }, { "reps": 10, "weightKg": 80 }]] },
+      "expected": { "action": "repeat", "weightKg": 80, "sets": 3 }
+    },
+    {
+      "name": "a set below the range, first time: repeat",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3,
+        "sessions": [[{ "reps": 8, "weightKg": 80 }, { "reps": 7, "weightKg": 80 }, { "reps": 6, "weightKg": 80 }], [{ "reps": 9, "weightKg": 80 }, { "reps": 8, "weightKg": 80 }, { "reps": 8, "weightKg": 80 }]] },
+      "expected": { "action": "repeat", "weightKg": 80, "sets": 3 }
+    },
+    {
+      "name": "two sessions below the range: deload 10 percent, rounded down to the step",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3,
+        "sessions": [[{ "reps": 7, "weightKg": 80 }, { "reps": 6, "weightKg": 80 }, { "reps": 6, "weightKg": 80 }], [{ "reps": 8, "weightKg": 80 }, { "reps": 7, "weightKg": 80 }, { "reps": 7, "weightKg": 80 }]] },
+      "expected": { "action": "deload", "weightKg": 70, "sets": 3 }
+    },
+    {
+      "name": "lower-body deload lands on the 5 kg step",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["hamstrings"] }, "repRange": [5, 8], "targetSets": 3,
+        "sessions": [[{ "reps": 4, "weightKg": 100 }], [{ "reps": 4, "weightKg": 100 }], [{ "reps": 8, "weightKg": 100 }]] },
+      "expected": { "action": "deload", "weightKg": 90, "sets": 3 }
+    },
+    {
+      "name": "increase earned but recovery is red: hold, one set fewer",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3, "recoveryPercent": 20,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }]] },
+      "expected": { "action": "hold", "weightKg": 80, "sets": 2 }
+    },
+    {
+      "name": "hold never goes below one set",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 1, "recoveryPercent": 33,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rpe": 8 }]] },
+      "expected": { "action": "hold", "weightKg": 80, "sets": 1 }
+    },
+    {
+      "name": "recovery 34 is not red: increase",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3, "recoveryPercent": 34,
+        "sessions": [[{ "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }, { "reps": 12, "weightKg": 80, "rpe": 8 }]] },
+      "expected": { "action": "increase", "weightKg": 82.5, "sets": 3 }
+    },
+    {
+      "name": "red recovery does not change a repeat",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3, "recoveryPercent": 10,
+        "sessions": [[{ "reps": 10, "weightKg": 80 }, { "reps": 9, "weightKg": 80 }, { "reps": 7, "weightKg": 80 }]] },
+      "expected": { "action": "repeat", "weightKg": 80, "sets": 3 }
+    },
+    {
+      "name": "warm-ups are ignored",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 2,
+        "sessions": [[{ "reps": 5, "weightKg": 40, "setType": "warmup" }, { "reps": 12, "weightKg": 80, "rpe": 7 }, { "reps": 12, "weightKg": 80, "rpe": 8 }]] },
+      "expected": { "action": "increase", "weightKg": 82.5, "sets": 2 }
+    },
+    {
+      "name": "mixed weights: the heaviest is the working weight",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3,
+        "sessions": [[{ "reps": 12, "weightKg": 80 }, { "reps": 12, "weightKg": 82.5 }, { "reps": 12, "weightKg": 82.5 }]] },
+      "expected": { "action": "increase", "weightKg": 85, "sets": 3 }
+    },
+    {
+      "name": "no session",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3, "sessions": [] },
+      "expected": null
+    },
+    {
+      "name": "newest session has only a warm-up",
+      "input": { "exercise": { "isCompound": true, "primaryMuscles": ["chest"] }, "repRange": [8, 12], "targetSets": 3,
+        "sessions": [[{ "reps": 10, "weightKg": 40, "setType": "warmup" }]] },
+      "expected": null
+    }
+  ]
+}

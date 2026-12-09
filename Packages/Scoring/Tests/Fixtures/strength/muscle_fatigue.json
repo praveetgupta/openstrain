@@ -1,0 +1,17 @@
+{
+  "description": "Spec 7.12 muscle fatigue, 0 to 1: sum of effectiveSets x e^(-hoursAgo / tau), divided by 10 and capped at 1. tau is 60 h for large muscles and 36 h for the others, x 1.2 while recoveryPercent is below 34. A negative hoursAgo is a workout in the future and is ignored. Muscles absent from expected.fatigue must be 0.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    { "name": "chest right after 9 sets", "input": { "doses": [{ "hoursAgo": 0, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "chest": 0.9 }, "tolerance": 1e-5 } },
+    { "name": "chest after one day", "input": { "doses": [{ "hoursAgo": 24, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "chest": 0.60329 }, "tolerance": 1e-5 } },
+    { "name": "chest after two days", "input": { "doses": [{ "hoursAgo": 48, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "chest": 0.40440 }, "tolerance": 1e-5 } },
+    { "name": "chest after three days", "input": { "doses": [{ "hoursAgo": 72, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "chest": 0.27107 }, "tolerance": 1e-5 } },
+    { "name": "chest after a week", "input": { "doses": [{ "hoursAgo": 168, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "chest": 0.05473 }, "tolerance": 1e-5 } },
+    { "name": "small muscle recovers faster, no recovery score", "input": { "doses": [{ "hoursAgo": 24, "effectiveSets": { "biceps": 6, "chest": 6 } }] }, "expected": { "fatigue": { "biceps": 0.30805, "chest": 0.40219 }, "tolerance": 1e-5 } },
+    { "name": "low recovery slows it", "input": { "doses": [{ "hoursAgo": 24, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 20 }, "expected": { "fatigue": { "chest": 0.64488 }, "tolerance": 1e-5 } },
+    { "name": "recovery 34 is not low", "input": { "doses": [{ "hoursAgo": 24, "effectiveSets": { "chest": 9 } }], "recoveryPercent": 34 }, "expected": { "fatigue": { "chest": 0.60329 }, "tolerance": 1e-5 } },
+    { "name": "two workouts add up, a future one is ignored", "input": { "doses": [{ "hoursAgo": 24, "effectiveSets": { "quads": 5 } }, { "hoursAgo": 0, "effectiveSets": { "quads": 5 } }, { "hoursAgo": -76, "effectiveSets": { "quads": 30 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "quads": 0.83516 }, "tolerance": 1e-5 } },
+    { "name": "capped at 1", "input": { "doses": [{ "hoursAgo": 0, "effectiveSets": { "quads": 30 } }], "recoveryPercent": 70 }, "expected": { "fatigue": { "quads": 1.0 }, "tolerance": 0 } },
+    { "name": "no workouts", "input": { "doses": [] }, "expected": { "fatigue": {}, "tolerance": 0 } }
+  ]
+}

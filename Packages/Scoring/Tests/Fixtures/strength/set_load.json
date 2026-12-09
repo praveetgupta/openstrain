@@ -1,0 +1,51 @@
+{
+  "description": "Spec 7.7 load of one set: reps x effective weight x loadCoefficient x effort factor, x 0.3 for warm-ups. Effective weight adds bodyweightKg x bodyweightFactor for bodyweight exercises (70 kg when bodyweightKg is absent). setType is warmup or working.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    {
+      "name": "barbell working set at rpe 8",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": false, "bodyweightFactor": 0 }, "set": { "setType": "working", "reps": 8, "weightKg": 80, "rpe": 8 }, "bodyweightKg": 80 },
+      "expected": { "value": 544, "tolerance": 1e-6 }
+    },
+    {
+      "name": "warm-up without rpe",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": false, "bodyweightFactor": 0 }, "set": { "setType": "warmup", "reps": 10, "weightKg": 40 }, "bodyweightKg": 80 },
+      "expected": { "value": 102, "tolerance": 1e-6 }
+    },
+    {
+      "name": "dumbbell pair, coefficient 2",
+      "input": { "exercise": { "loadCoefficient": 2.0, "isBodyweight": false, "bodyweightFactor": 0 }, "set": { "setType": "working", "reps": 10, "weightKg": 30 }, "bodyweightKg": 80 },
+      "expected": { "value": 510, "tolerance": 1e-6 }
+    },
+    {
+      "name": "isolation, coefficient 0.6, rpe 10",
+      "input": { "exercise": { "loadCoefficient": 0.6, "isBodyweight": false, "bodyweightFactor": 0 }, "set": { "setType": "working", "reps": 12, "weightKg": 20, "rpe": 10 }, "bodyweightKg": 80 },
+      "expected": { "value": 144, "tolerance": 1e-6 }
+    },
+    {
+      "name": "pull-up, body weight 80 kg",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": true, "bodyweightFactor": 0.95 }, "set": { "setType": "working", "reps": 10, "rpe": 10 }, "bodyweightKg": 80 },
+      "expected": { "value": 760, "tolerance": 1e-6 }
+    },
+    {
+      "name": "weighted pull-up, 20 kg added",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": true, "bodyweightFactor": 0.95 }, "set": { "setType": "working", "reps": 10, "weightKg": 20, "rpe": 10 }, "bodyweightKg": 80 },
+      "expected": { "value": 960, "tolerance": 1e-6 }
+    },
+    {
+      "name": "pull-up without a profile weight uses 70 kg",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": true, "bodyweightFactor": 0.95 }, "set": { "setType": "working", "reps": 10, "rpe": 10 } },
+      "expected": { "value": 665, "tolerance": 1e-6 }
+    },
+    {
+      "name": "timed hold has no load",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": true, "bodyweightFactor": 0.6 }, "set": { "setType": "working" }, "bodyweightKg": 80 },
+      "expected": { "value": 0, "tolerance": 0 }
+    },
+    {
+      "name": "no weight logged on a weighted exercise",
+      "input": { "exercise": { "loadCoefficient": 1.0, "isBodyweight": false, "bodyweightFactor": 0 }, "set": { "setType": "working", "reps": 8 }, "bodyweightKg": 80 },
+      "expected": { "value": 0, "tolerance": 0 }
+    }
+  ]
+}

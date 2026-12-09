@@ -1,0 +1,5 @@
+Cycle start time,Cycle end time,Cycle timezone,Workout start time,Workout end time,Duration (min),Activity name,Activity Strain,Energy burned (cal),Max HR (bpm),Average HR (bpm),HR Zone 1 %,HR Zone 2 %,HR Zone 3 %,HR Zone 4 %,HR Zone 5 %,GPS enabled
+2026-12-01 23:10:00,2026-12-02 22:55:00,UTC+05:30,2026-12-02 18:00:00,2026-12-02 19:05:00,65,Weightlifting,8.4,410,148,112,40,35,20,5,0,false
+2026-12-01 23:10:00,2026-12-02 22:55:00,UTC+05:30,2026-12-02 07:15:00,2026-12-02 07:50:00,35,Running,10.9,390,171,152,5,20,40,30,5,true
+2026-12-02 22:55:00,2026-12-03 23:20:00,UTC+05:30,2026-12-03 19:00:00,2026-12-03 19:40:00,40,"Kite, land",6.1,220,140,108,50,30,15,5,0,false
+2026-12-02 22:55:00,2026-12-03 23:20:00,UTC+05:30,2026-12-03 21:00:00,2026-12-03 20:00:00,0,Yoga,1.0,10,90,80,100,0,0,0,0,false

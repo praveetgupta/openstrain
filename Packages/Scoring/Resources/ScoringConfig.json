@@ -1,0 +1,185 @@
+{
+  "algoVersion": "0.6.0",
+  "baseline": {
+    "windowNights": 30,
+    "maxLookbackDays": 60,
+    "minNights": 4,
+    "calibrationNights": 14,
+    "madToSD": 1.4826,
+    "winsorSD": 3,
+    "sdFloor": {
+      "ln_hrv": 0.05,
+      "rhr": 1.0,
+      "resp_rate": 0.2,
+      "wrist_temp": 0.1,
+      "spo2": 0.5,
+      "sleep_duration": 900,
+      "daytime_hr": 2.0,
+      "daytime_ln_hrv": 0.05
+    }
+  },
+  "nightlyHRV": {
+    "minRRMs": 300,
+    "maxRRMs": 2000,
+    "maxDeviationFromMedian": 0.2,
+    "windowSeconds": 300,
+    "minBeatsPerWindow": 100,
+    "minCleanFraction": 0.8,
+    "beatContinuityToleranceMs": 50,
+    "useLastFractionOfSleep": 0.6667,
+    "deepSleepExtraWeight": 1.0,
+    "morningWindowHours": 3
+  },
+  "restingHR": {
+    "windowSeconds": 300,
+    "minSamplesPerWindow": 3,
+    "minBPM": 25,
+    "maxBPM": 120
+  },
+  "sleep": {
+    "defaultNeedSeconds": 27900,
+    "minNeedSeconds": 21600,
+    "maxNeedSeconds": 36000,
+    "strainThreshold": 10,
+    "strainMinutesPerPoint": 4,
+    "strainCapMinutes": 45,
+    "debtFraction": 0.33,
+    "debtNights": 3,
+    "debtCapMinutes": 60,
+    "napCreditMaxFraction": 0.5,
+    "learnAfterNights": 14,
+    "learnMaxStrain": 10,
+    "learnMaxDebtMinutes": 30,
+    "consistencyNights": 4,
+    "defaultLatencySeconds": 900,
+    "performanceCenter": 0.85,
+    "performanceSD": 0.12
+  },
+  "zones": {
+    "tanakaIntercept": 208,
+    "tanakaSlope": 0.7,
+    "observedMaxDays": 180,
+    "observedMinFractionOfTanaka": 0.9,
+    "defaultMaxHR": 190,
+    "defaultRestHR": 60,
+    "lowerBounds": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ]
+  },
+  "cardio": {
+    "male": {
+      "a": 0.64,
+      "b": 1.92
+    },
+    "female": {
+      "a": 0.86,
+      "b": 1.67
+    },
+    "minReserve": 0.1,
+    "maxSampleGapSeconds": 300,
+    "lastSampleSeconds": 60
+  },
+  "strain": {
+    "scaleMax": 21,
+    "k": 10,
+    "maxLoad": 700
+  },
+  "recovery": {
+    "fullWeights": {
+      "hrv": 0.55,
+      "rhr": 0.2,
+      "sleep": 0.15,
+      "resp": 0.05,
+      "temp": 0.05
+    },
+    "liteWeights": {
+      "hrv": 0.0,
+      "rhr": 0.45,
+      "sleep": 0.35,
+      "resp": 0.1,
+      "temp": 0.1
+    },
+    "sparseHRVWeight": 0.3,
+    "spo2PenaltyBelowSD": 2,
+    "spo2Penalty": 0.05,
+    "zScale": 1.1,
+    "zOffset": 0.25,
+    "greenFrom": 67,
+    "yellowFrom": 34
+  },
+  "strainTarget": {
+    "green": [
+      14,
+      18
+    ],
+    "yellow": [
+      10,
+      14
+    ],
+    "red": [
+      0,
+      10
+    ],
+    "acwrAcuteDays": 7,
+    "acwrChronicDays": 28,
+    "acwrMinDays": 14,
+    "acwrSpikeAbove": 1.5,
+    "acwrSpikeShift": -2,
+    "acwrLowBelow": 0.8,
+    "acwrLowShift": 1
+  },
+  "strength": {
+    "effort": {
+      "anchors": [
+        { "rpe": 6, "factor": 0.7 },
+        { "rpe": 8, "factor": 0.85 },
+        { "rpe": 10, "factor": 1.0 }
+      ],
+      "missingRPEFactor": 0.85
+    },
+    "muscularLoad": {
+      "warmupFactor": 0.3,
+      "referenceTRIMP": 60,
+      "lambda": 1.0,
+      "medianWindowDays": 28,
+      "minSessionsForMedian": 3,
+      "minNormalisedLoad": 0.25,
+      "maxNormalisedLoad": 2.5,
+      "estimatedLoadPerMinuteOfHRReserve": 0.6,
+      "defaultBodyweightKg": 70
+    },
+    "stimulus": {
+      "primaryFactor": 1.0,
+      "secondaryFactor": 0.5
+    },
+    "freshness": {
+      "tauHoursSmall": 36,
+      "tauHoursLarge": 60,
+      "largeMuscles": [
+        "quads", "hamstrings", "glutes", "upper_back", "lats", "lower_back", "chest", "adductors", "abductors"
+      ],
+      "lowRecoveryBelow": 34,
+      "lowRecoveryTauFactor": 1.2,
+      "saturationSets": 10,
+      "recoveringFrom": 0.3,
+      "fatiguedFrom": 0.6
+    },
+    "progression": {
+      "e1rmFormula": "epley",
+      "e1rmMaxReps": 12,
+      "brzyckiMaxReps": 10,
+      "incrementCompoundUpperKg": 2.5,
+      "incrementCompoundLowerKg": 5,
+      "incrementIsolationKg": 1,
+      "lowerBodyMuscles": ["quads", "hamstrings", "glutes", "adductors", "abductors", "calves"],
+      "topOfRangeMaxRPE": 8,
+      "missedSessionsBeforeDeload": 2,
+      "deloadFraction": 0.1,
+      "holdWhenRecoveryBelow": 34
+    }
+  }
+}

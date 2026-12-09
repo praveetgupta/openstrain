@@ -1,0 +1,5 @@
+Cycle start time,Cycle end time,Cycle timezone,Sleep onset,Wake onset,Sleep performance %,Respiratory rate (rpm),Asleep duration (min),In bed duration (min),Light sleep duration (min),Deep (SWS) duration (min),REM duration (min),Awake duration (min),Sleep need (min),Sleep debt (min),Sleep efficiency %,Sleep consistency %,Nap
+2026-12-01 23:10:00,2026-12-02 22:55:00,UTC+05:30,2026-12-01 23:10:00,2026-12-02 06:40:00,88,14.3,415,450,210,95,110,35,470,20,92,71,false
+2026-12-01 23:10:00,2026-12-02 22:55:00,UTC+05:30,2026-12-02 14:00:00,2026-12-02 14:30:00,,14.0,25,30,25,0,0,5,,,83,,true
+2026-12-02 22:55:00,2026-12-03 23:20:00,UTC-05:00,2026-12-02 22:55:00,2026-12-03 05:50:00,71,15.0,372,415,,,,,480,60,90,65,false
+2026-12-03 23:20:00,2026-12-04 23:00:00,UTC+05:30,,,,,,,,,,,,,,,false

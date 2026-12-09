@@ -1,0 +1,10 @@
+{
+  "repo": "yuhonas/free-exercise-db",
+  "commit": "1932bd844ae839ec2d9bcdc95be43f49636ee0d4",
+  "path": "dist/exercises.json",
+  "sha256": "213242e1b38e1f4519e1b65824c8af1a188e19693477fdfced65e063c4fb1069",
+  "license": "Unlicense",
+  "license_file": "LICENSE.md",
+  "retrieved": "2026-12-07",
+  "note": "Data only. Upstream images are not vendored or shipped (unclear provenance, SPEC section 0)."
+}

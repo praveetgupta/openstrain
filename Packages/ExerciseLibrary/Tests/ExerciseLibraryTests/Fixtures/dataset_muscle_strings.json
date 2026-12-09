@@ -1,0 +1,107 @@
+{
+ "abdominals": {
+  "count": 154,
+  "muscles": [
+   "abs",
+   "obliques"
+  ]
+ },
+ "abductors": {
+  "count": 43,
+  "muscles": [
+   "abductors"
+  ]
+ },
+ "adductors": {
+  "count": 54,
+  "muscles": [
+   "adductors"
+  ]
+ },
+ "biceps": {
+  "count": 127,
+  "muscles": [
+   "biceps"
+  ]
+ },
+ "calves": {
+  "count": 213,
+  "muscles": [
+   "calves"
+  ]
+ },
+ "chest": {
+  "count": 149,
+  "muscles": [
+   "chest"
+  ]
+ },
+ "forearms": {
+  "count": 119,
+  "muscles": [
+   "forearms"
+  ]
+ },
+ "glutes": {
+  "count": 242,
+  "muscles": [
+   "glutes"
+  ]
+ },
+ "hamstrings": {
+  "count": 282,
+  "muscles": [
+   "hamstrings"
+  ]
+ },
+ "lats": {
+  "count": 94,
+  "muscles": [
+   "lats"
+  ]
+ },
+ "lower back": {
+  "count": 131,
+  "muscles": [
+   "lower_back"
+  ]
+ },
+ "middle back": {
+  "count": 100,
+  "muscles": [
+   "upper_back"
+  ]
+ },
+ "neck": {
+  "count": 9,
+  "muscles": [
+   "neck"
+  ]
+ },
+ "quadriceps": {
+  "count": 233,
+  "muscles": [
+   "quads"
+  ]
+ },
+ "shoulders": {
+  "count": 343,
+  "muscles": [
+   "front_delts",
+   "side_delts",
+   "rear_delts"
+  ]
+ },
+ "traps": {
+  "count": 99,
+  "muscles": [
+   "upper_back"
+  ]
+ },
+ "triceps": {
+  "count": 222,
+  "muscles": [
+   "triceps"
+  ]
+ }
+}

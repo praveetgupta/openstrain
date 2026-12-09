@@ -1,0 +1,20 @@
+{
+  "description": "Spec 7.7 effort factor of a set. input: rpe and/or rir (either may be absent). RPE wins over RIR; RIR is read as RPE = 10 - RIR; neither gives 0.85.",
+  "algoVersion": "0.1.0",
+  "cases": [
+    { "name": "rpe 10", "input": { "rpe": 10 }, "expected": { "value": 1.0, "tolerance": 1e-9 } },
+    { "name": "rpe 9", "input": { "rpe": 9 }, "expected": { "value": 0.925, "tolerance": 1e-9 } },
+    { "name": "rpe 8.5", "input": { "rpe": 8.5 }, "expected": { "value": 0.8875, "tolerance": 1e-9 } },
+    { "name": "rpe 8", "input": { "rpe": 8 }, "expected": { "value": 0.85, "tolerance": 1e-9 } },
+    { "name": "rpe 7", "input": { "rpe": 7 }, "expected": { "value": 0.775, "tolerance": 1e-9 } },
+    { "name": "rpe 6", "input": { "rpe": 6 }, "expected": { "value": 0.7, "tolerance": 1e-9 } },
+    { "name": "rpe 5 is clamped", "input": { "rpe": 5 }, "expected": { "value": 0.7, "tolerance": 1e-9 } },
+    { "name": "rpe 1 is clamped", "input": { "rpe": 1 }, "expected": { "value": 0.7, "tolerance": 1e-9 } },
+    { "name": "rpe 11 is clamped", "input": { "rpe": 11 }, "expected": { "value": 1.0, "tolerance": 1e-9 } },
+    { "name": "no rpe, no rir", "input": {}, "expected": { "value": 0.85, "tolerance": 1e-9 } },
+    { "name": "rir 0", "input": { "rir": 0 }, "expected": { "value": 1.0, "tolerance": 1e-9 } },
+    { "name": "rir 2", "input": { "rir": 2 }, "expected": { "value": 0.85, "tolerance": 1e-9 } },
+    { "name": "rir 6", "input": { "rir": 6 }, "expected": { "value": 0.7, "tolerance": 1e-9 } },
+    { "name": "rpe wins over rir", "input": { "rpe": 10, "rir": 4 }, "expected": { "value": 1.0, "tolerance": 1e-9 } }
+  ]
+}
