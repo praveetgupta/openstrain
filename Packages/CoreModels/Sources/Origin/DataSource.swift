@@ -11,6 +11,7 @@ public enum SourceKind: String, CaseIterable, Codable, Hashable, Sendable {
     case whoopExport = "whoop_export"
     /// Synthetic demo data.
     case sample
+    case bluetoothHeartRate = "bluetooth_hr"
     // Cloud and Android connectors. Interface and mapping only in v1.0, all switched off.
     case healthConnect = "health_connect"
     case googleHealth = "google_health"

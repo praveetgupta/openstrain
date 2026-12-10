@@ -46,27 +46,17 @@ struct HealthMonitorView: View {
     }
 }
 
-/// 7 / 30 / 90 days. A range beyond the free history opens the paywall instead while Pro is locked.
 struct RangePicker: View {
     @Binding var days: Int
-    @Environment(ProAccess.self) private var pro
-    @State private var showsPaywall = false
 
     var body: some View {
         Picker("Range", selection: $days) {
             ForEach(HealthMonitor.ranges, id: \.self) { range in
-                Text(pro.allowsHistory(days: range) ? "\(range) days" : "\(range) days (Pro)").tag(range)
+                Text("\(range) days").tag(range)
             }
         }
         .pickerStyle(.segmented)
         .accessibilityIdentifier("trends.range")
-        .onChange(of: days) { previous, chosen in
-            if !pro.allowsHistory(days: chosen) {
-                days = previous
-                showsPaywall = true
-            }
-        }
-        .sheet(isPresented: $showsPaywall) { PaywallView(highlighted: .unlimitedHistory) }
     }
 }
 

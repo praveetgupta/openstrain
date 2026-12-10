@@ -32,10 +32,4 @@ extension View {
             Task { await action() }
         }
     }
-
-    /// A Pro card as a row of a `List`: the card brings its own background.
-    func proCardRow() -> some View {
-        listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
-    }
 }

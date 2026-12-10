@@ -10,7 +10,6 @@ struct WorkoutSummaryView: View {
     let saveToHealth: () async -> ActiveWorkoutModel.HealthSaveOutcome
     let onDone: () -> Void
 
-    @Environment(ProAccess.self) private var pro
     @State private var healthOutcome: ActiveWorkoutModel.HealthSaveOutcome?
     @State private var isSavingToHealth = false
 
@@ -57,9 +56,7 @@ struct WorkoutSummaryView: View {
                     }
                 }
             }
-            if !summary.suggestions.isEmpty, !pro.isUnlocked(.progressionSuggestions) {
-                Section("Next time") { ProLockedCard(feature: .progressionSuggestions).proCardRow() }
-            } else if !summary.suggestions.isEmpty {
+            if !summary.suggestions.isEmpty {
                 Section {
                     ForEach(summary.suggestions) { item in
                         VStack(alignment: .leading, spacing: 2) {

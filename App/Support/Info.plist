@@ -22,15 +22,21 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>OpenStrain receives heart rate and beat intervals from your Bluetooth strap, including while the screen is locked.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>OpenStrain reads your heart rate, heart rate variability, resting heart rate, breathing rate, blood oxygen, wrist temperature, sleep, workouts, steps and energy from Apple Health to calculate your Recovery, Strain and Sleep scores on this iPhone. Nothing leaves your device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>OpenStrain saves the strength workouts you log, with their duration and energy, to Apple Health. It never writes data that came from another device.</string>
+	<string>OpenStrain saves the strength workouts you log, with their duration and energy, to Apple Health. If you enable strap export, OpenStrain also saves heart rate received from your Bluetooth strap.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

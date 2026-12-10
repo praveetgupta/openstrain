@@ -2,11 +2,10 @@ import SwiftUI
 
 @main
 struct OpenStrainApp: App {
-    @State private var pro = ProAccess.make()
+    @State private var strap = StrapModel(services: .shared)
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        // Health can launch the app in the background to deliver new data (paid builds). No
-        // screen appears then, so the observers are registered here and not in a view.
         Task { await AppServices.shared.startBackgroundHealthSync() }
     }
 
@@ -14,8 +13,12 @@ struct OpenStrainApp: App {
         WindowGroup {
             RootView()
                 .preferredColorScheme(.dark)
-                .environment(pro)
-                .task { await pro.load() }
+                .environment(strap)
+                .task { await strap.refreshScores() }
+                .onDataReset { strap.reset() }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await strap.refreshScores() } }
+                }
         }
     }
 }

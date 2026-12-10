@@ -20,7 +20,7 @@ import Testing
 
         try await services.setWornDevice(nil, now: now)
         #expect(await services.wornDevice() == nil)
-        #expect(AppServices.wearableChoices.map(\.profileID) == ["whoop_hk", "apple_watch"])
+        #expect(AppServices.wearableChoices.map(\.profileID) == ["whoop_ble", "whoop_hk", "apple_watch"])
     }
 
     /// A night as WHOOP shares it through Apple Health: in bed, asleep without a stage, awake.

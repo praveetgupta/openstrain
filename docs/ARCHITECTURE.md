@@ -73,7 +73,7 @@ New source files need no project edit: XcodeGen and SwiftPM pick up folders. Run
 6. **Concurrency:** Swift 6 language mode, strict concurrency. View models are `@Observable` and
    `@MainActor`. The sync engine and the database writer are actors.
 7. **No force-unwraps, no `print`.** Log through `AppIdentity.logger(category)` (subsystem
-   `com.praveetgupta.openstrain`): names and counts only, never health values or personal identifiers.
+   `org.openstrain.app`): names and counts only, never health values or personal identifiers.
 8. **HealthKit writes:** only strength workouts logged in this app. Data from another device is
    never written back to HealthKit.
 9. **Wellness language only.** No diagnosis or illness wording (spec §11).
