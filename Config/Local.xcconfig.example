@@ -6,7 +6,7 @@ DEVELOPMENT_TEAM = XXXXXXXXXX
 
 // Free Personal Teams need a bundle ID nobody else has registered. Change it if Xcode says
 // "Failed to register bundle identifier".
-// OPENSTRAIN_BUNDLE_ID = com.praveetgupta.openstrain
+// OPENSTRAIN_BUNDLE_ID = org.openstrain.app
 
 // Only if Xcode refuses to sign HealthKit on a free Personal Team (see docs/SIGNING.md):
 // OPENSTRAIN_HEALTHKIT = NO

@@ -30,6 +30,17 @@ extension DeviceProfile {
         matches: { $0.mentions("whoop") }
     )
 
+    public static let whoopBLE = DeviceProfile(
+        id: "whoop_ble",
+        displayName: "WHOOP (Bluetooth)",
+        expected: [.heartRate, .rrIntervals, .sleep],
+        hrvMetric: .rmssd,
+        hrvDensity: .dense,
+        rhrStrategy: .computeFromOvernightHR,
+        defaultPriority: 0,
+        matches: { _ in false }
+    )
+
     /// The iPhone itself: steps and energy only. Never a recovery source.
     public static let iPhone = DeviceProfile(
         id: "iphone",
@@ -75,7 +86,7 @@ public struct DeviceProfileRegistry: Sendable {
     }
 
     /// Profiles that are on in v1.0, plus the ones waiting behind flags.
-    public static let builtIn: [DeviceProfile] = [.whoopHK] + behindFlags + [.appleWatch, .iPhone, .sample]
+    public static let builtIn: [DeviceProfile] = [.whoopHK, .whoopBLE] + behindFlags + [.appleWatch, .iPhone, .sample]
 
     /// The four finished-but-disabled device profiles (lane B's, in their own folders).
     public static let behindFlags: [DeviceProfile] = DeviceProfile.disabledInV1

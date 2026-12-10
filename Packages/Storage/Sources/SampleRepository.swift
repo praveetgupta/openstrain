@@ -34,20 +34,34 @@ public struct SampleRepository: Sendable {
     public func insert<S: StorableSample>(_ samples: [S], sourceID: UUID) async throws -> Int {
         guard !samples.isEmpty else { return 0 }
         return try await database.writer.write { db in
-            let columns = ["source_id"] + S.columns
-            let verb = S.replacesExisting ? "INSERT OR REPLACE" : "INSERT OR IGNORE"
-            let placeholders = columns.map { _ in "?" }.joined(separator: ", ")
-            let statement = try db.cachedStatement(
-                sql: "\(verb) INTO \(S.table) (\(columns.joined(separator: ", "))) VALUES (\(placeholders))"
-            )
-            let source: (any DatabaseValueConvertible)? = sourceID.uuidString
-            var written = 0
-            for sample in samples {
-                try statement.execute(arguments: StatementArguments([source] + sample.values))
-                written += db.changesCount
-            }
-            return written
+            try Self.insert(samples, sourceID: sourceID, db: db)
         }
+    }
+
+    /// Records heart rate and its related beat series as a single transaction.
+    public func insertHeartRate(_ samples: [HeartRateSample], beats: [RRInterval], sourceID: UUID) async throws {
+        guard !samples.isEmpty || !beats.isEmpty else { return }
+        try await database.writer.write { db in
+            _ = try Self.insert(samples, sourceID: sourceID, db: db)
+            _ = try Self.insert(beats, sourceID: sourceID, db: db)
+        }
+    }
+
+    private static func insert<S: StorableSample>(_ samples: [S], sourceID: UUID, db: Database) throws -> Int {
+        guard !samples.isEmpty else { return 0 }
+        let columns = ["source_id"] + S.columns
+        let verb = S.replacesExisting ? "INSERT OR REPLACE" : "INSERT OR IGNORE"
+        let placeholders = columns.map { _ in "?" }.joined(separator: ", ")
+        let statement = try db.cachedStatement(
+            sql: "\(verb) INTO \(S.table) (\(columns.joined(separator: ", "))) VALUES (\(placeholders))"
+        )
+        let source: (any DatabaseValueConvertible)? = sourceID.uuidString
+        var written = 0
+        for sample in samples {
+            try statement.execute(arguments: StatementArguments([source] + sample.values))
+            written += db.changesCount
+        }
+        return written
     }
 
     /// Samples with `from <= time < to`, oldest first, optionally from one source only.

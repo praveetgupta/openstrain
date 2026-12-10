@@ -12,13 +12,9 @@ struct MusclesView: View {
         var id: String { rawValue }
     }
 
-    @Environment(ProAccess.self) private var pro
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var model: MusclesModel
     @State private var mode: Mode
-
-    /// Both views are part of OpenStrain Pro; the numbers behind them are stored either way.
-    private var feature: ProFeature { mode == .week ? .weeklyMuscleMap : .muscleFreshness }
 
     init(environment: TrainEnvironment, startOnFreshness: Bool = false) {
         _model = State(initialValue: MusclesModel(environment: environment))
@@ -33,23 +29,17 @@ struct MusclesView: View {
                 }
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("muscles.mode")
-                if pro.isUnlocked(feature) {
-                    HStack(alignment: .top, spacing: 16) {
-                        ForEach(BodyMapSide.allCases, id: \.self) { side in
-                            BodyMapView(side: side, colors: colors, accessibilityValues: spokenValues)
-                        }
+                HStack(alignment: .top, spacing: 16) {
+                    ForEach(BodyMapSide.allCases, id: \.self) { side in
+                        BodyMapView(side: side, colors: colors, accessibilityValues: spokenValues)
                     }
-                    .frame(maxWidth: 360)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    legend
                 }
+                .frame(maxWidth: 360)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                legend
             }
-            if pro.isUnlocked(feature) {
-                unlockedSections
-            } else {
-                Section { ProLockedCard(feature: feature).proCardRow() }
-            }
+            muscleSections
         }
         .navigationTitle("Muscles")
         .navigationBarTitleDisplayMode(.inline)
@@ -58,7 +48,7 @@ struct MusclesView: View {
         .onDataChange { await model.reload() }
     }
 
-    @ViewBuilder private var unlockedSections: some View {
+    @ViewBuilder private var muscleSections: some View {
         if let message = model.errorMessage {
             Section { Text(message).foregroundStyle(.red) }
         }

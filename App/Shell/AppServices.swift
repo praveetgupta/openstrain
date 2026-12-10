@@ -216,6 +216,10 @@ final class AppServices: Sendable {
     /// The devices offered in onboarding and on the Data sources screen, by profile id.
     static let wearableChoices: [(profileID: String, name: String, note: String)] = [
         (
+            "whoop_ble", "WHOOP (Bluetooth)",
+            "Open Settings → Bluetooth strap to record live heart rate and beat intervals directly from your strap."
+        ),
+        (
             "whoop_hk", "WHOOP",
             "In the WHOOP app turn on the Apple Health integration with every data type. WHOOP shares sleep, heart rate during sleep "
                 + "and activities, resting heart rate, breathing rate and blood oxygen, but not HRV or sleep stages, so you get Recovery (Lite)."

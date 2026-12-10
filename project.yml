@@ -2,7 +2,7 @@
 # (or `xcodegen generate`) after cloning and after adding/removing files.
 name: OpenStrain
 options:
-  bundleIdPrefix: com.praveetgupta
+  bundleIdPrefix: org.openstrain
   deploymentTarget:
     iOS: "17.0"
     watchOS: "10.0"
@@ -32,6 +32,8 @@ packages:
     path: Packages/ExerciseLibrary
   DesignSystem:
     path: Packages/DesignSystem
+  WhoopBLE:
+    path: Packages/WhoopBLE
 
 targets:
   OpenStrain:
@@ -62,13 +64,18 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIUserInterfaceStyle: Dark
+        NSBluetoothAlwaysUsageDescription: >-
+          OpenStrain receives heart rate and beat intervals from your Bluetooth strap,
+          including while the screen is locked.
+        UIBackgroundModes:
+          - bluetooth-central
         NSHealthShareUsageDescription: >-
           OpenStrain reads your heart rate, heart rate variability, resting heart rate, breathing
           rate, blood oxygen, wrist temperature, sleep, workouts, steps and energy from Apple Health
           to calculate your Recovery, Strain and Sleep scores on this iPhone. Nothing leaves your device.
         NSHealthUpdateUsageDescription: >-
           OpenStrain saves the strength workouts you log, with their duration and energy, to Apple
-          Health. It never writes data that came from another device.
+          Health. If you enable strap export, OpenStrain also saves heart rate received from your Bluetooth strap.
     dependencies:
       - package: CoreModels
       - package: Storage
@@ -77,6 +84,10 @@ targets:
       - package: SyncEngine
       - package: ExerciseLibrary
       - package: DesignSystem
+      - package: WhoopBLE
+        product: WhoopBLE
+      - package: WhoopBLE
+        product: WhoopProtocol
 
   # watchOS companion (M13-lite, stretch). The code is lane B's (WatchApp/**); this declaration is
   # lane A's. It is NOT embedded in the iPhone app: an iPhone build never builds or signs it, so
@@ -124,12 +135,9 @@ targets:
     platform: iOS
     sources:
       - path: AppTests
-      # The local StoreKit catalogue, so SKTestSession can run purchases without the App Store.
-      - path: Config/Products.storekit
-        buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.praveetgupta.openstrain.tests
+        PRODUCT_BUNDLE_IDENTIFIER: org.openstrain.app.tests
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: OpenStrain
@@ -141,7 +149,7 @@ targets:
       - path: AppUITests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.praveetgupta.openstrain.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: org.openstrain.app.uitests
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: OpenStrain
@@ -155,8 +163,6 @@ schemes:
         OpenStrainTests: [test]
     run:
       config: Debug
-      # Purchases made when running from Xcode use this local catalogue, not the App Store.
-      storeKitConfiguration: Config/Products.storekit
     test:
       config: Debug
       targets:
@@ -168,6 +174,7 @@ schemes:
         - package: SyncEngine/SyncEngineTests
         - package: ExerciseLibrary/ExerciseLibraryTests
         - package: DesignSystem/DesignSystemTests
+        - package: WhoopBLE/WhoopBLETests
     archive:
       config: Release
   # The watch companion on its own. scripts/ci.sh builds it once WatchApp/ has Swift files.

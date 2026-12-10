@@ -8,7 +8,6 @@ import UniformTypeIdentifiers
 /// where sources overlap, profiles for unrecognised sources, and the WHOOP export import.
 struct DataSourcesView: View {
     @Environment(\.appServices) private var services
-    @Environment(ProAccess.self) private var pro
 
     @State private var sources: [DataSource] = []
     @State private var primaryID: UUID?
@@ -22,12 +21,12 @@ struct DataSourcesView: View {
         List {
             Section {
                 if sources.isEmpty {
-                    Text("No sources yet. Connect Apple Health or load sample data.").foregroundStyle(.secondary)
+                    Text("No sources yet. Connect a Bluetooth strap or Apple Health, or load sample data.").foregroundStyle(.secondary)
                 }
                 ForEach(sources) { source in
                     row(source)
                 }
-                .onMove(perform: reorder)
+                .onMove(perform: move(from:to:))
             } header: {
                 Text("Detected sources")
             } footer: {
@@ -51,14 +50,7 @@ struct DataSourcesView: View {
                 Text(AppServices.wearableChoices.first { $0.profileID == wornDevice }?.note
                     ?? "Recovery comes from the first source in the list that records sleep, and other sources fill in where it has no heart rate.")
             }
-            if !sources.isEmpty, !pro.isUnlocked(.multipleDevices) {
-                Section {
-                    ProLockedCard(feature: .multipleDevices)
-                } footer: {
-                    Text("Without Pro, Recovery comes from the first source in the list that records sleep.")
-                }
-            }
-            if !sources.isEmpty, pro.isUnlocked(.multipleDevices) {
+            if !sources.isEmpty {
                 Section {
                     Picker("Recovery source", selection: $primaryID) {
                         Text("Automatic").tag(UUID?.none)
@@ -75,15 +67,14 @@ struct DataSourcesView: View {
             }
 
             Section {
-                Button("Import WHOOP export (CSV)") { isImporting = true }
+                Button("Import WHOOP export (CSV or ZIP)") { isImporting = true }
                     .accessibilityIdentifier("sources.importWhoop")
-                    .proGated(.whoopImport)
                 if let message {
                     Text(message).font(.footnote).foregroundStyle(.secondary)
                 }
             } footer: {
                 Text(
-                    "In the WHOOP app request your data export, unzip it in Files, then pick the CSV files here. "
+                    "Request your data export in the WHOOP app, then select the ZIP or CSV files here. "
                         + "Your WHOOP history seeds your baselines; WHOOP's own scores are shown only on trend charts as \"WHOOP (imported)\"."
                 )
             }
@@ -91,15 +82,10 @@ struct DataSourcesView: View {
         .navigationTitle("Data sources")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { EditButton() }
-        .fileImporter(isPresented: $isImporting, allowedContentTypes: [.commaSeparatedText, .plainText], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $isImporting, allowedContentTypes: [.commaSeparatedText, .plainText, .zip], allowsMultipleSelection: true) { result in
             Task { await importFiles(result) }
         }
         .task { await reload() }
-    }
-
-    /// Reordering is part of Pro; without it the rows cannot be dragged.
-    private var reorder: ((IndexSet, Int) -> Void)? {
-        pro.isUnlocked(.multipleDevices) ? { offsets, destination in move(from: offsets, to: destination) } : nil
     }
 
     private func row(_ source: DataSource) -> some View {
@@ -173,12 +159,7 @@ struct DataSourcesView: View {
     private func importFiles(_ result: Result<[URL], any Error>) async {
         do {
             let urls = try result.get()
-            var files: [Data] = []
-            for url in urls {
-                let scoped = url.startAccessingSecurityScopedResource()
-                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                files.append(try Data(contentsOf: url))
-            }
+            let files = try await Task.detached(priority: .userInitiated) { try WhoopExportFiles.read(urls) }.value
             let summary = try await services.importWhoopExport(files: files)
             let fileCount = "\(summary.files) file\(summary.files == 1 ? "" : "s")"
             message = "Imported \(summary.records) records and WHOOP scores for \(summary.days) days from \(fileCount)."

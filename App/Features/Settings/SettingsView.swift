@@ -26,6 +26,8 @@ struct SettingsView: View {
             HealthConnectionSection()
                 .id(dataGeneration)
             Section("Data sources") {
+                NavigationLink("Bluetooth strap") { StrapView() }
+                    .accessibilityIdentifier("settings.strap")
                 NavigationLink("Sources and priority") {
                     DataSourcesView()
                 }
@@ -51,7 +53,10 @@ struct SettingsView: View {
                 dataGeneration += 1
                 Task { stored = await StoredDataSummary.load(from: services) }
             }
-            ProSection()
+            Section {
+                Label(ProAccess.edition, systemImage: "lock.open")
+                    .accessibilityIdentifier("settings.openSource")
+            }
             Section("About") {
                 LabeledContent("Version", value: AppBuild.versionDescription)
                 LabeledContent("Data storage", value: storageDescription)

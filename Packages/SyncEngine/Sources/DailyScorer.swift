@@ -62,11 +62,16 @@ public struct DailyScorer: Sendable {
     private let database: AppDatabase
     private let config: ScoringConfig
     private let registry: DeviceProfileRegistry
+    private let timeZone: TimeZone
 
-    public init(_ database: AppDatabase, config: ScoringConfig, registry: DeviceProfileRegistry = DeviceProfileRegistry()) {
+    public init(
+        _ database: AppDatabase, config: ScoringConfig, registry: DeviceProfileRegistry = DeviceProfileRegistry(),
+        timeZone: TimeZone = .current
+    ) {
         self.database = database
         self.config = config
         self.registry = registry
+        self.timeZone = timeZone
     }
 
     /// Scores the whole history and stores cycles, daily metrics, baselines and workout strain.
@@ -107,34 +112,14 @@ public struct DailyScorer: Sendable {
     /// The source Recovery is computed from: the user's choice, else the highest-priority source
     /// that has sleep and whose profile may drive Recovery.
     public func primarySource() async throws -> DataSource? {
-        let sources = try await SourceRepository(database).all()
-        if let chosen = try await ProfileRepository(database).setting(Self.primarySourceSettingKey),
-           let source = sources.first(where: { $0.id.uuidString == chosen }) {
-            return source
-        }
-        let sleep = SleepRepository(database)
-        if let worn = try await ProfileRepository(database).setting(Self.wornDeviceSettingKey) {
-            for source in sources where source.profileID == worn {
-                if try await !sleep.sessions(endingFrom: .distantPast, to: .distantFuture, sourceID: source.id).isEmpty {
-                    return source
-                }
-            }
-        }
-        for source in sources {
-            let allowed = source.profileID.flatMap(registry.profile(id:))?.canBePrimaryRecoverySource ?? true
-            guard allowed else { continue }
-            if try await !sleep.sessions(endingFrom: .distantPast, to: .distantFuture, sourceID: source.id).isEmpty {
-                return source
-            }
-        }
-        return nil
+        try await RecoveryInput.load(database: database, registry: registry, timeZone: timeZone, now: Date()).source
     }
 
     /// Scores every day in memory without storing anything.
     public func scoreHistory(now: Date) async throws -> ScoredHistory {
-        let source = try await primarySource()
-        let data = try await load(source: source, now: now)
-        return score(data, source: source, now: now)
+        let input = try await RecoveryInput.load(database: database, registry: registry, timeZone: timeZone, now: now)
+        let data = try await load(source: input.source, nights: input.nights, now: now)
+        return score(data, source: input.source, now: now)
     }
 
     // MARK: Loading
@@ -162,7 +147,7 @@ public struct DailyScorer: Sendable {
 
     /// Loads what scoring needs. Without a recovery source only the data every source can
     /// contribute is loaded: heart rate, steps, energy and workouts.
-    private func load(source: DataSource?, now: Date) async throws -> History {
+    private func load(source: DataSource?, nights: [SleepSession], now: Date) async throws -> History {
         let samples = SampleRepository(database)
         let all = Date.distantPast
         let end = now.addingTimeInterval(1)
@@ -174,6 +159,7 @@ public struct DailyScorer: Sendable {
         // The primary recovery source always wins for heart rate, whatever its listed priority.
         if let source { history.priority[source.id] = Int.min }
         var everyHeartRate = try await samples.fetch(HeartRateSample.self, from: all, to: end)
+        if let source { history.heartRate = everyHeartRate.lazy.filter { $0.sourceID == source.id }.map(\.value) }
         if let worn = try await ProfileRepository(database).setting(Self.wornDeviceSettingKey) {
             // Only the worn device's heart rate counts, from every source row that device appears as.
             let wornSources = Set(try await SourceRepository(database).all().filter { $0.profileID == worn }.map(\.id))
@@ -182,8 +168,7 @@ public struct DailyScorer: Sendable {
         history.mergedHeartRate = SourceMerge.timeSeries(everyHeartRate, priority: history.priority) { $0.timestamp }
         history.peaks = HeartRatePeaks(history.mergedHeartRate)
         if let source {
-            history.sleep = try await SleepRepository(database).sessions(endingFrom: all, to: end, sourceID: source.id).map(\.value)
-            history.heartRate = everyHeartRate.filter { $0.sourceID == source.id }.map(\.value)
+            history.sleep = nights
             history.hrv = try await samples.fetch(HRVSample.self, from: all, to: end, sourceID: source.id).map(\.value)
             history.beats = try await samples.fetch(RRInterval.self, from: all, to: end, sourceID: source.id).map(\.value)
             for value in try await samples.fetch(RestingHeartRate.self, from: all, to: end, sourceID: source.id).map(\.value)

@@ -20,7 +20,6 @@ struct ExportSection: View {
             Button("Export data") { export() }
                 .disabled(isWorking)
                 .accessibilityIdentifier("settings.export")
-                .proGated(.dataExport)
             if isWorking {
                 ProgressView("Writing your data…")
             }

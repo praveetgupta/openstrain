@@ -15,7 +15,6 @@ struct ReportsRootView: View {
 
 /// The weekly report: averages against last week, training per muscle, records.
 struct WeeklyReportView: View {
-    @Environment(ProAccess.self) private var pro
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var model: WeeklyReportModel
     private let library = try? ExerciseLibrary.bundled()
@@ -51,13 +50,8 @@ struct WeeklyReportView: View {
             Section("Strength training") {
                 LabeledContent("Workouts", value: String(model.workoutCount))
                 LabeledContent("Time", value: Self.duration(model.trainingSeconds))
-                if !model.muscles.isEmpty, !pro.isUnlocked(.weeklyMuscleMap) {
-                    // Sets per muscle for the week are the weekly muscle map in list form.
-                    ProLockedCard(feature: .weeklyMuscleMap).proCardRow()
-                } else {
-                    ForEach(model.muscles) { item in
-                        LabeledContent(item.muscle.displayName, value: String(format: "%.1f sets", item.effectiveSets))
-                    }
+                ForEach(model.muscles) { item in
+                    LabeledContent(item.muscle.displayName, value: String(format: "%.1f sets", item.effectiveSets))
                 }
                 if model.muscles.isEmpty {
                     Text("No strength workouts this week.").font(.callout).foregroundStyle(Palette.textSecondary)

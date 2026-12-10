@@ -8,12 +8,9 @@ import SwiftUI
 /// Train → Muscles → Freshness. Lane A places it on the Today screen.
 struct TodayFreshnessCard: View {
     @Environment(\.appServices) private var services
-    @Environment(ProAccess.self) private var pro
 
     var body: some View {
-        // Muscle freshness is part of OpenStrain Pro. Without it Today shows no card; the locked
-        // card with the way to the paywall is on Train → Muscles.
-        if let feed = FreshnessFeed.current(for: services), feed.model.hasWorkouts, pro.isUnlocked(.muscleFreshness) {
+        if let feed = FreshnessFeed.current(for: services), feed.model.hasWorkouts {
             NavigationLink {
                 MusclesView(environment: feed.environment, startOnFreshness: true)
             } label: {
