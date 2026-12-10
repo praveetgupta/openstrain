@@ -149,4 +149,10 @@ struct WhoopProtocolTests {
         rolling.append([], now: end.addingTimeInterval(61))
         #expect(rolling.milliseconds == nil)
     }
+
+    @Test func accessorySetupServiceUUIDsIncludeStandardHeartRate() {
+        #expect(WhoopDeviceFamily.whoop5.accessoryServiceUUIDs == ["FD4B0001-CCE1-4033-93CE-002D5875F58A", "180D"])
+        #expect(WhoopDeviceFamily.whoop4.accessoryServiceUUIDs == ["61080001-8D6D-82B8-614A-1C8CB0F8DCC6", "180D"])
+        #expect(WhoopDeviceFamily.standard.accessoryServiceUUIDs == ["180D"])
+    }
 }

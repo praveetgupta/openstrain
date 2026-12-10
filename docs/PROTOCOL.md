@@ -1,6 +1,6 @@
 # Strap protocol reference
 
-OpenStrain uses Apple's CoreBluetooth for discovery, subscriptions and background state restoration. The packet parsers and offload state machine are separate Swift code. The following describes the fields that OpenStrain uses.
+OpenStrain uses Apple's CoreBluetooth for discovery, subscriptions and background state restoration, plus AccessorySetupKit on iOS 26+ for system pairing and resilient background reconnection. The packet parsers and offload state machine are separate Swift code. The following describes the fields that OpenStrain uses.
 
 ## Standard heart rate and battery
 
@@ -60,5 +60,5 @@ Track overnight via live heart rate while the strap is in range. The app require
 
 - Enable **HR Broadcast** using the official WHOOP app while it is available. Disconnect other apps or receivers and confirm that OpenStrain receives heart rate and R-R intervals.
 - Download your WHOOP export and import the ZIP or CSV files. Keep a copy outside OpenStrain if you want the original archive.
-- Test one overnight session with the iPhone nearby and the app running in the background. iOS Bluetooth restoration depends on system conditions. Force-quitting the app stops background recording.
+- Test one overnight session with the iPhone nearby and the app running in the background. On iOS 26+, pairing with **Pair with iPhone** (AccessorySetupKit) helps iOS maintain background Bluetooth reconnection; on earlier iOS versions, force-quitting the app stops background recording.
 - Export your local data before uninstalling or changing the team's app identifier. Refresh the iOS signing profile before it expires.

@@ -22,6 +22,16 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSAccessorySetupBluetoothServices</key>
+	<array>
+		<string>180D</string>
+		<string>FD4B0001-CCE1-4033-93CE-002D5875F58A</string>
+		<string>61080001-8D6D-82B8-614A-1C8CB0F8DCC6</string>
+	</array>
+	<key>NSAccessorySetupKitSupports</key>
+	<array>
+		<string>Bluetooth</string>
+	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>OpenStrain receives heart rate and beat intervals from your Bluetooth strap, including while the screen is locked.</string>
 	<key>NSHealthShareUsageDescription</key>

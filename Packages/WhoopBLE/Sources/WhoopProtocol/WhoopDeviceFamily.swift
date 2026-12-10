@@ -15,6 +15,10 @@ public enum WhoopDeviceFamily: String, CaseIterable, Sendable {
         (self == .whoop5 ? [3, 4, 5, 7] : [3, 4, 5]).compactMap(uuid(_:))
     }
 
+    public var accessoryServiceUUIDs: [String] {
+        service.map { [$0, "180D"] } ?? ["180D"]
+    }
+
     private func uuid(_ member: Int) -> String? {
         switch self {
         case .whoop5: "FD4B000\(member)-CCE1-4033-93CE-002D5875F58A"

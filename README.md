@@ -2,7 +2,7 @@
 
 OpenStrain is a free, MIT-licensed iPhone app for tracking Recovery, Sleep and Strain, and logging strength training. It reads standard Bluetooth heart-rate straps, including WHOOP 4.0 and WHOOP 5.0 Peak / MG when heart-rate broadcast is enabled. The app runs offline and keeps its database on your iPhone. Apple Health is optional.
 
-Open **Settings → Bluetooth strap** to select a band, scan and connect. The screen shows live heart rate, rolling RMSSD and the number of beat intervals used. For WHOOP, it also offers a history request, battery and firmware reads, and haptic controls. Support for proprietary commands varies by device and firmware. The standard Bluetooth stream continues when the firmware gates history.
+Open **Settings → Bluetooth strap** to select a band, scan and connect (or tap **Pair with iPhone** on iOS 26+ to use AccessorySetupKit for resilient background reconnection). The screen shows live heart rate, rolling RMSSD and the number of beat intervals used. For WHOOP, it also offers a history request, battery and firmware reads, and haptic controls. Support for proprietary commands varies by device and firmware. The standard Bluetooth stream continues when the firmware gates history.
 
 Wear your strap and keep your iPhone within Bluetooth range overnight. When the app sees a sustained heart-rate drop and a clear rise in the morning, it can estimate one sleep interval using WHOOP 5.0 heart rate. Available nightly beats supply RMSSD, and Recovery uses your baseline once enough nights have accrued. Imported and Apple Health sleep take precedence. The estimate has no sleep stages.
 

@@ -36,6 +36,9 @@ struct StrapView: View {
                 Button("Stop scanning", action: model.manager.stopScan)
             default:
                 Button("Scan for strap", action: model.manager.scan)
+                if #available(iOS 26.0, *) {
+                    StrapAccessoryPickerButton(manager: model.manager)
+                }
             }
             if [.scanning, .ready, .disconnected].contains(model.manager.connection) {
                 ForEach(model.manager.discovered) { device in
@@ -134,6 +137,32 @@ struct StrapView: View {
         case .nothingBanked: return "The strap reported no stored history. Live heart rate remains available."
         case .timedOut(let count): return "History timed out · \(count) records received"
         case .failed(let count): return "History could not continue · \(count) records received"
+        }
+    }
+}
+
+@available(iOS 26.0, *)
+private struct StrapAccessoryPickerButton: View {
+    let manager: WhoopBLEManager
+    @State private var picker = WhoopAccessoryPicker()
+    @State private var failed = false
+
+    var body: some View {
+        Button("Pair with iPhone") {
+            failed = false
+            picker.show(for: manager.family) { result in
+                switch result {
+                case .success(let id):
+                    if let id { manager.connect(to: id) }
+                case .failure:
+                    failed = true
+                }
+            }
+        }
+        if failed {
+            Text("iPhone pairing did not finish. Try scanning for your strap.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 }

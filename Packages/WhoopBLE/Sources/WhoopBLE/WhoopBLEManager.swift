@@ -114,10 +114,17 @@ public final class WhoopBLEManager: NSObject {
     }
 
     public func connect(to id: UUID) {
-        guard let central, let candidate = candidates[id], peripheral == nil else { return }
+        guard peripheral == nil else { return }
         stopScan()
         defaults.set(id.uuidString, forKey: Self.peripheralKey)
-        connect(candidate, central: central)
+        startCentral()
+        guard let central, central.state == .poweredOn else { return }
+        if let candidate = candidates[id] ?? central.retrievePeripherals(withIdentifiers: [id]).first {
+            connect(candidate, central: central)
+        } else {
+            connection = .disconnected
+            message = "Could not find the paired strap. Keep it nearby and scan again."
+        }
     }
 
     public func disconnect() {

@@ -69,6 +69,12 @@ targets:
           including while the screen is locked.
         UIBackgroundModes:
           - bluetooth-central
+        NSAccessorySetupKitSupports:
+          - Bluetooth
+        NSAccessorySetupBluetoothServices:
+          - "180D"
+          - "FD4B0001-CCE1-4033-93CE-002D5875F58A"
+          - "61080001-8D6D-82B8-614A-1C8CB0F8DCC6"
         NSHealthShareUsageDescription: >-
           OpenStrain reads your heart rate, heart rate variability, resting heart rate, breathing
           rate, blood oxygen, wrist temperature, sleep, workouts, steps and energy from Apple Health
